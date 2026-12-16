@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ManufacturingLot } from './ManufacturingLot.js';
+import type { SupplyChainNode } from './SupplyChainNode.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +20,36 @@ import type {
 
 export namespace SemiconductorComponent {
   export type PropertyKeys =
-    | 'componentCategory'
-    | 'componentName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isObsolete'
+    | 'lastUpdated'
+    | 'manufacturer'
+    | 'ontologyVerificationState'
+    | 'partNumber'
+    | 'repositoryAnchorId'
     | 'stockQuantity'
     | 'unitPrice'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentLot: $SingleLinkAccessor<ManufacturingLot>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly lotRecord: ManufacturingLot.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly supplyNode: $SingleLinkAccessor<SupplyChainNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentCategory: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComponentName'
-     */
-    readonly componentName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +83,33 @@ export namespace SemiconductorComponent {
     /**
      *   property status: active
      *
-     *   display name: 'IsObsolete'
+     *   display name: 'LastUpdated'
      */
-    readonly isObsolete: $PropType['boolean'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Manufacturer'
+     */
+    readonly manufacturer: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PartNumber'
+     */
+    readonly partNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +164,7 @@ export interface SemiconductorComponent extends $ObjectTypeDefinition {
     strictProps: SemiconductorComponent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SemiconductorComponent';
-    description: 'A semiconductor component tracked in the supply chain, such as a chip, wafer, or packaged IC.';
+    description: 'A discrete semiconductor part tracked through its lifecycle from procurement to deployment.';
     displayName: 'Semiconductor Component';
     icon: {
       type: 'blueprint';
@@ -146,13 +173,16 @@ export interface SemiconductorComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentLot: $ObjectMetadata.Link<ManufacturingLot, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      lotRecord: $ObjectMetadata.Link<ManufacturingLot, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      supplyNode: $ObjectMetadata.Link<SupplyChainNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +191,9 @@ export interface SemiconductorComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      componentCategory: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComponentName'
-       */
-      componentName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +227,33 @@ export interface SemiconductorComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsObsolete'
+       *   display name: 'LastUpdated'
        */
-      isObsolete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Manufacturer'
+       */
+      manufacturer: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PartNumber'
+       */
+      partNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

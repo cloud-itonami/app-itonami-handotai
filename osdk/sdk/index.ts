@@ -2,6 +2,7 @@ export {
   certifySupplyChainNode,
   deployAppview,
   recordQualityInspection,
+  registerActorManifest,
   registerManufacturingLot,
   updateComponentStock,
 } from './ontology/actions.js';
@@ -12,8 +13,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ActorManifest,
+  RepositoryAnchor,
   HandotaiAppview,
   ManufacturingLot,
+  SekaiShushuDomain,
   QualityInspection,
   SemiconductorComponent,
   SupplyChainNode,

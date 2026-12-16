@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SemiconductorComponent } from './SemiconductorComponent.js';
-import type { SupplyChainNode } from './SupplyChainNode.js';
 import type { QualityInspection } from './QualityInspection.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,38 +18,45 @@ import type {
 
 export namespace ManufacturingLot {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'defectCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fabFacility'
     | 'governanceStatus'
-    | 'lotCode'
-    | 'startedAt'
+    | 'lotNumber'
+    | 'ontologyVerificationState'
+    | 'productionDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'yieldRate';
 
   export interface Links {
-    readonly componentRecords: SemiconductorComponent.ObjectSet;
-    readonly nodeRecords: SupplyChainNode.ObjectSet;
-    readonly parentInspection: $SingleLinkAccessor<QualityInspection>;
+    readonly componentRecords: $SingleLinkAccessor<SemiconductorComponent>;
+    readonly inspectionRecords: QualityInspection.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DefectCount'
+     */
+    readonly defectCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -72,27 +78,33 @@ export namespace ManufacturingLot {
     /**
      *   property status: active
      *
-     *   display name: 'FabFacility'
-     */
-    readonly fabFacility: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotCode'
+     *   display name: 'LotNumber'
      */
-    readonly lotCode: $PropType['string'] | undefined;
+    readonly lotNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProductionDate'
+     */
+    readonly productionDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +153,7 @@ export interface ManufacturingLot extends $ObjectTypeDefinition {
     strictProps: ManufacturingLot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ManufacturingLot';
-    description: 'A production lot of semiconductor components at a specific fabrication facility.';
+    description: 'A production lot of semiconductor components with traceability and yield tracking.';
     displayName: 'Manufacturing Lot';
     icon: {
       type: 'blueprint';
@@ -150,15 +162,14 @@ export interface ManufacturingLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      componentRecords: $ObjectMetadata.Link<SemiconductorComponent, true>;
-      nodeRecords: $ObjectMetadata.Link<SupplyChainNode, true>;
-      parentInspection: $ObjectMetadata.Link<QualityInspection, false>;
+      componentRecords: $ObjectMetadata.Link<SemiconductorComponent, false>;
+      inspectionRecords: $ObjectMetadata.Link<QualityInspection, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +178,21 @@ export interface ManufacturingLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DefectCount'
+       */
+      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +214,33 @@ export interface ManufacturingLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FabFacility'
-       */
-      fabFacility: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotCode'
+       *   display name: 'LotNumber'
        */
-      lotCode: $PropertyDef<'string', 'nullable', 'single'>;
+      lotNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProductionDate'
+       */
+      productionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

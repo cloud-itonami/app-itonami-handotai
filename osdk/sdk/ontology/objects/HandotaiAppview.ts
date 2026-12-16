@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupplyChainNode } from './SupplyChainNode.js';
 import type { ActorManifest } from './ActorManifest.js';
+import type { SupplyChainNode } from './SupplyChainNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,51 @@ import type {
 
 export namespace HandotaiAppview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deployedAt'
+    | 'deploymentId'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'frontendFramework'
     | 'governanceStatus'
-    | 'isDeployed'
-    | 'lastDeployedAt'
+    | 'isLive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workerName';
+    | 'validationDigest';
 
   export interface Links {
-    readonly parentManifest: $SingleLinkAccessor<ActorManifest>;
-    readonly parentNode: $SingleLinkAccessor<SupplyChainNode>;
+    readonly actorManifest: ActorManifest.ObjectSet;
+    readonly hostNode: $SingleLinkAccessor<SupplyChainNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeploymentId'
+     */
+    readonly deploymentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +96,21 @@ export namespace HandotaiAppview {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeployed'
+     *   display name: 'IsLive'
      */
-    readonly isDeployed: $PropType['boolean'] | undefined;
+    readonly isLive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDeployedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastDeployedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +123,6 @@ export namespace HandotaiAppview {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkerName'
-     */
-    readonly workerName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +153,7 @@ export interface HandotaiAppview extends $ObjectTypeDefinition {
     strictProps: HandotaiAppview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HandotaiAppview';
-    description: 'The Cloudflare Worker application view that serves the semiconductor supply-chain frontend scaffold.';
+    description: 'A deployed Cloudflare Worker appview serving the handotai frontend application.';
     displayName: 'Handotai Appview';
     icon: {
       type: 'blueprint';
@@ -141,14 +162,14 @@ export interface HandotaiAppview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentManifest: $ObjectMetadata.Link<ActorManifest, false>;
-      parentNode: $ObjectMetadata.Link<SupplyChainNode, false>;
+      actorManifest: $ObjectMetadata.Link<ActorManifest, true>;
+      hostNode: $ObjectMetadata.Link<SupplyChainNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +178,27 @@ export interface HandotaiAppview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeploymentId'
+       */
+      deploymentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +232,21 @@ export interface HandotaiAppview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeployed'
+       *   display name: 'IsLive'
        */
-      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDeployedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +259,6 @@ export interface HandotaiAppview extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkerName'
-       */
-      workerName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.HandotaiAppview';
     status: 'ACTIVE';

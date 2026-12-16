@@ -2,7 +2,7 @@
   "actionTypes": {
     "certify-supply-chain-node": {
       "apiName": "certify-supply-chain-node",
-      "description": "Mark a supply chain node as certified for compliance.",
+      "description": "Certifies a supply chain node as operational by validating capacity, operational status, and synchronization recency.",
       "displayName": "Certify Supply Chain Node",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Capacity",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,12 +118,12 @@
             }
           }
         },
-        "isCertified": {
+        "lastSyncedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsCertified",
+          "displayName": "LastSyncedAt",
           "required": false,
           "typeClasses": []
         },
@@ -127,13 +145,31 @@
           "required": true,
           "typeClasses": []
         },
-        "region": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Region",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationalStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +196,7 @@
     },
     "deploy-appview": {
       "apiName": "deploy-appview",
-      "description": "Trigger a deployment of the handotai appview worker.",
+      "description": "Deploys a new version of the handotai appview to Cloudflare Workers, recording deployment metadata and execution mode.",
       "displayName": "Deploy Appview",
       "operations": [
         {
@@ -169,12 +205,39 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeployedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "deploymentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeploymentId",
           "required": true,
           "typeClasses": []
         },
@@ -267,21 +330,409 @@
             }
           }
         },
-        "isDeployed": {
+        "isLive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDeployed",
+          "displayName": "IsLive",
           "required": true,
           "typeClasses": []
         },
-        "lastDeployedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastDeployedAt",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.deploy-appview",
+      "status": "ACTIVE"
+    },
+    "record-quality-inspection": {
+      "apiName": "record-quality-inspection",
+      "description": "Records a quality inspection event against a manufacturing lot, capturing pass rate, inspector identity, and certification status.",
+      "displayName": "Record Quality Inspection",
+      "operations": [
+        {
+          "objectTypeApiName": "QualityInspection",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "inspectionDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "InspectionDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "inspectionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InspectionType",
+          "required": true,
+          "typeClasses": []
+        },
+        "inspectorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InspectorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "isCertified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCertified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "passRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PassRate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-quality-inspection",
+      "status": "ACTIVE"
+    },
+    "register-actor-manifest": {
+      "apiName": "register-actor-manifest",
+      "description": "Registers a new actor manifest with DID identifier, west path, and manifest version for identity governance.",
+      "displayName": "Register Actor Manifest",
+      "operations": [
+        {
+          "objectTypeApiName": "ActorManifest",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "didIdentifier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DidIdentifier",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "manifestVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ManifestVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -303,30 +754,39 @@
           "required": true,
           "typeClasses": []
         },
-        "workerName": {
+        "westPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "WorkerName",
+          "displayName": "WestPath",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.deploy-appview",
+      "rid": "ri.action.register-actor-manifest",
       "status": "ACTIVE"
     },
-    "record-quality-inspection": {
-      "apiName": "record-quality-inspection",
-      "description": "Log a quality inspection result against a manufacturing lot.",
-      "displayName": "Record Quality Inspection",
+    "register-manufacturing-lot": {
+      "apiName": "register-manufacturing-lot",
+      "description": "Registers a new manufacturing lot with yield rate, defect count, and validation digest for supply chain traceability.",
+      "displayName": "Register Manufacturing Lot",
       "operations": [
         {
-          "objectTypeApiName": "QualityInspection",
+          "objectTypeApiName": "ManufacturingLot",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -425,188 +885,39 @@
             }
           }
         },
-        "inspectedAt": {
+        "lotNumber": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "InspectedAt",
+          "displayName": "LotNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "inspectionCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InspectionCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "result": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Result",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
+        "productionDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "ProductionDate",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-quality-inspection",
-      "status": "ACTIVE"
-    },
-    "register-manufacturing-lot": {
-      "apiName": "register-manufacturing-lot",
-      "description": "Register a new manufacturing lot with fab facility and yield rate information.",
-      "displayName": "Register Manufacturing Lot",
-      "operations": [
-        {
-          "objectTypeApiName": "ManufacturingLot",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "completedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CompletedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fabFacility": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FabFacility",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "lotCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LotCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -643,7 +954,7 @@
     },
     "update-component-stock": {
       "apiName": "update-component-stock",
-      "description": "Adjust the stock quantity of a semiconductor component.",
+      "description": "Updates the stock quantity and unit price of a semiconductor component, enforcing egress-permitted posture checks.",
       "displayName": "Update Component Stock",
       "operations": [
         {
@@ -652,22 +963,13 @@
         }
       ],
       "parameters": {
-        "componentCategory": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentCategory",
-          "required": true,
-          "typeClasses": []
-        },
-        "componentName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ComponentName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -759,12 +1061,48 @@
             }
           }
         },
-        "isObsolete": {
+        "lastUpdated": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsObsolete",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "manufacturer": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Manufacturer",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "partNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PartNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -774,7 +1112,7 @@
           },
           "description": "",
           "displayName": "StockQuantity",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "unitPrice": {
@@ -783,7 +1121,7 @@
           },
           "description": "",
           "displayName": "UnitPrice",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -811,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-handotai under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -931,9 +1261,10 @@
       "linkTypes": [
         {
           "apiName": "appviewRecords",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "appviewRecords",
-          "linkTypeRid": "ri.ActorManifest.describes-actor.HandotaiAppview",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HandotaiAppview.appview-deploys-actor.ActorManifest",
           "objectTypeApiName": "HandotaiAppview",
           "status": "ACTIVE"
         }
@@ -942,7 +1273,7 @@
         "aliases": [],
         "apiName": "ActorManifest",
         "datasources": [],
-        "description": "The descriptor and identity face of the handotai actor, including DID and Kotoba app metadata.",
+        "description": "Identity and descriptor artifact for a handotai actor in the etzhayyim west tree.",
         "displayName": "Actor Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -952,6 +1283,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorManifest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1048,12 +1391,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorManifest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegisteredAt",
             "rid": "ri.ActorManifest.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1083,6 +1450,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "westPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WestPath",
+            "rid": "ri.ActorManifest.westPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ActorManifest",
@@ -1094,7 +1473,7 @@
     "HandotaiAppview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1103,21 +1482,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentNode",
-          "cardinality": "ONE",
-          "displayName": "parentNode",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SupplyChainNode.serves-appview.HandotaiAppview",
-          "objectTypeApiName": "SupplyChainNode",
+          "apiName": "actorManifest",
+          "cardinality": "MANY",
+          "displayName": "actorManifest",
+          "linkTypeRid": "ri.HandotaiAppview.appview-deploys-actor.ActorManifest",
+          "objectTypeApiName": "ActorManifest",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentManifest",
+          "apiName": "hostNode",
           "cardinality": "ONE",
-          "displayName": "parentManifest",
+          "displayName": "hostNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorManifest.describes-actor.HandotaiAppview",
-          "objectTypeApiName": "ActorManifest",
+          "linkTypeRid": "ri.SupplyChainNode.node-hosts-appview.HandotaiAppview",
+          "objectTypeApiName": "SupplyChainNode",
           "status": "ACTIVE"
         }
       ],
@@ -1125,7 +1503,7 @@
         "aliases": [],
         "apiName": "HandotaiAppview",
         "datasources": [],
-        "description": "The Cloudflare Worker application view that serves the semiconductor supply-chain frontend scaffold.",
+        "description": "A deployed Cloudflare Worker appview serving the handotai frontend application.",
         "displayName": "Handotai Appview",
         "icon": {
           "color": "#2D72D2",
@@ -1135,12 +1513,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HandotaiAppview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.HandotaiAppview.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeployedAt",
+            "rid": "ri.HandotaiAppview.deployedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deploymentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeploymentId",
+            "rid": "ri.HandotaiAppview.deploymentId",
             "status": {
               "type": "active"
             },
@@ -1207,24 +1621,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeployed": {
+          "isLive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDeployed",
-            "rid": "ri.HandotaiAppview.isDeployed",
+            "displayName": "IsLive",
+            "rid": "ri.HandotaiAppview.isLive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastDeployedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastDeployedAt",
-            "rid": "ri.HandotaiAppview.lastDeployedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HandotaiAppview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HandotaiAppview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1254,18 +1680,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workerName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkerName",
-            "rid": "ri.HandotaiAppview.workerName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HandotaiAppview",
@@ -1277,7 +1691,7 @@
     "ManufacturingLot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1287,26 +1701,18 @@
       "linkTypes": [
         {
           "apiName": "componentRecords",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "componentRecords",
-          "linkTypeRid": "ri.ManufacturingLot.contains-component.SemiconductorComponent",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SemiconductorComponent.component-belongs-to-lot.ManufacturingLot",
           "objectTypeApiName": "SemiconductorComponent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "nodeRecords",
+          "apiName": "inspectionRecords",
           "cardinality": "MANY",
-          "displayName": "nodeRecords",
-          "linkTypeRid": "ri.ManufacturingLot.produced-by-node.SupplyChainNode",
-          "objectTypeApiName": "SupplyChainNode",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentInspection",
-          "cardinality": "ONE",
-          "displayName": "parentInspection",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.QualityInspection.inspected-lot.ManufacturingLot",
+          "displayName": "inspectionRecords",
+          "linkTypeRid": "ri.ManufacturingLot.lot-has-inspection.QualityInspection",
           "objectTypeApiName": "QualityInspection",
           "status": "ACTIVE"
         }
@@ -1315,7 +1721,7 @@
         "aliases": [],
         "apiName": "ManufacturingLot",
         "datasources": [],
-        "description": "A production lot of semiconductor components at a specific fabrication facility.",
+        "description": "A production lot of semiconductor components with traceability and yield tracking.",
         "displayName": "Manufacturing Lot",
         "icon": {
           "color": "#2D72D2",
@@ -1325,12 +1731,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.ManufacturingLot.completedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ManufacturingLot.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1343,6 +1749,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ManufacturingLot.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "defectCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DefectCount",
+            "rid": "ri.ManufacturingLot.defectCount",
             "status": {
               "type": "active"
             },
@@ -1385,18 +1803,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fabFacility": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FabFacility",
-            "rid": "ri.ManufacturingLot.fabFacility",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1409,24 +1815,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lotCode": {
+          "lotNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LotCode",
-            "rid": "ri.ManufacturingLot.lotCode",
+            "displayName": "LotNumber",
+            "rid": "ri.ManufacturingLot.lotNumber",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ManufacturingLot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "productionDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.ManufacturingLot.startedAt",
+            "displayName": "ProductionDate",
+            "rid": "ri.ManufacturingLot.productionDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ManufacturingLot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1479,7 +1909,7 @@
     "QualityInspection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1488,10 +1918,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "lotRecords",
-          "cardinality": "MANY",
-          "displayName": "lotRecords",
-          "linkTypeRid": "ri.QualityInspection.inspected-lot.ManufacturingLot",
+          "apiName": "lotRecord",
+          "cardinality": "ONE",
+          "displayName": "lotRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ManufacturingLot.lot-has-inspection.QualityInspection",
           "objectTypeApiName": "ManufacturingLot",
           "status": "ACTIVE"
         }
@@ -1500,7 +1931,7 @@
         "aliases": [],
         "apiName": "QualityInspection",
         "datasources": [],
-        "description": "A quality inspection record performed on a manufacturing lot or component batch.",
+        "description": "A quality inspection event performed on a manufacturing lot or component batch.",
         "displayName": "Quality Inspection",
         "icon": {
           "color": "#2D72D2",
@@ -1510,24 +1941,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.QualityInspection.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QualityInspection.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "defectCount": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "DefectCount",
-            "rid": "ri.QualityInspection.defectCount",
+            "displayName": "CreatedAt",
+            "rid": "ri.QualityInspection.createdAt",
             "status": {
               "type": "active"
             },
@@ -1582,36 +2013,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectedAt": {
+          "inspectionDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "InspectedAt",
-            "rid": "ri.QualityInspection.inspectedAt",
+            "displayName": "InspectionDate",
+            "rid": "ri.QualityInspection.inspectionDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectionCode": {
+          "inspectionType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InspectionCode",
-            "rid": "ri.QualityInspection.inspectionCode",
+            "displayName": "InspectionType",
+            "rid": "ri.QualityInspection.inspectionType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "result": {
+          "inspectorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Result",
-            "rid": "ri.QualityInspection.result",
+            "displayName": "InspectorId",
+            "rid": "ri.QualityInspection.inspectorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isCertified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCertified",
+            "rid": "ri.QualityInspection.isCertified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QualityInspection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PassRate",
+            "rid": "ri.QualityInspection.passRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QualityInspection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1652,7 +2131,7 @@
     "SemiconductorComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1661,12 +2140,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentLot",
-          "cardinality": "ONE",
-          "displayName": "parentLot",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ManufacturingLot.contains-component.SemiconductorComponent",
+          "apiName": "lotRecord",
+          "cardinality": "MANY",
+          "displayName": "lotRecord",
+          "linkTypeRid": "ri.SemiconductorComponent.component-belongs-to-lot.ManufacturingLot",
           "objectTypeApiName": "ManufacturingLot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "supplyNode",
+          "cardinality": "ONE",
+          "displayName": "supplyNode",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SupplyChainNode.node-supplies-component.SemiconductorComponent",
+          "objectTypeApiName": "SupplyChainNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.semiconductor-supply-chain-to-repository-anchor.SemiconductorComponent",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.semiconductor-supply-chain-to-canonical-parent.SemiconductorComponent",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1674,7 +2179,7 @@
         "aliases": [],
         "apiName": "SemiconductorComponent",
         "datasources": [],
-        "description": "A semiconductor component tracked in the supply chain, such as a chip, wafer, or packaged IC.",
+        "description": "A discrete semiconductor part tracked through its lifecycle from procurement to deployment.",
         "displayName": "Semiconductor Component",
         "icon": {
           "color": "#2D72D2",
@@ -1684,24 +2189,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "componentCategory": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentCategory",
-            "rid": "ri.SemiconductorComponent.componentCategory",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "componentName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ComponentName",
-            "rid": "ri.SemiconductorComponent.componentName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SemiconductorComponent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1768,12 +2261,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isObsolete": {
+          "lastUpdated": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsObsolete",
-            "rid": "ri.SemiconductorComponent.isObsolete",
+            "displayName": "LastUpdated",
+            "rid": "ri.SemiconductorComponent.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manufacturer": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Manufacturer",
+            "rid": "ri.SemiconductorComponent.manufacturer",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SemiconductorComponent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "partNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PartNumber",
+            "rid": "ri.SemiconductorComponent.partNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SemiconductorComponent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1838,7 +2379,7 @@
     "SupplyChainNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1847,19 +2388,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentLot",
-          "cardinality": "ONE",
-          "displayName": "parentLot",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ManufacturingLot.produced-by-node.SupplyChainNode",
-          "objectTypeApiName": "ManufacturingLot",
+          "apiName": "componentRecords",
+          "cardinality": "MANY",
+          "displayName": "componentRecords",
+          "linkTypeRid": "ri.SupplyChainNode.node-supplies-component.SemiconductorComponent",
+          "objectTypeApiName": "SemiconductorComponent",
           "status": "ACTIVE"
         },
         {
           "apiName": "appviewRecords",
           "cardinality": "MANY",
           "displayName": "appviewRecords",
-          "linkTypeRid": "ri.SupplyChainNode.serves-appview.HandotaiAppview",
+          "linkTypeRid": "ri.SupplyChainNode.node-hosts-appview.HandotaiAppview",
           "objectTypeApiName": "HandotaiAppview",
           "status": "ACTIVE"
         }
@@ -1868,7 +2408,7 @@
         "aliases": [],
         "apiName": "SupplyChainNode",
         "datasources": [],
-        "description": "An entity in the semiconductor supply chain such as a foundry, distributor, or design house.",
+        "description": "A node in the semiconductor supply chain representing a facility, distributor, or logistics point.",
         "displayName": "Supply Chain Node",
         "icon": {
           "color": "#2D72D2",
@@ -1878,6 +2418,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplyChainNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Capacity",
+            "rid": "ri.SupplyChainNode.capacity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1938,12 +2502,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCertified": {
+          "lastSyncedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsCertified",
-            "rid": "ri.SupplyChainNode.isCertified",
+            "displayName": "LastSyncedAt",
+            "rid": "ri.SupplyChainNode.lastSyncedAt",
             "status": {
               "type": "active"
             },
@@ -1974,12 +2538,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "region": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Region",
-            "rid": "ri.SupplyChainNode.region",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplyChainNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationalStatus",
+            "rid": "ri.SupplyChainNode.operationalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplyChainNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2016,54 +2604,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "semiconductorSupplyChainGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "semiconductorSupplyChainGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.semiconductor-supply-chain-to-repository-anchor.SemiconductorComponent",
+          "objectTypeApiName": "SemiconductorComponent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "semiconductorSupplyChainDomainItems",
+          "cardinality": "MANY",
+          "displayName": "semiconductorSupplyChainDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.semiconductor-supply-chain-to-canonical-parent.SemiconductorComponent",
+          "objectTypeApiName": "SemiconductorComponent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHandotai",
-    "description": "Ontology for tracking semiconductor supply-chain entities, components, and manufacturing workflows within the handotai appview platform.",
-    "displayName": "Handotai Semiconductor Supply Chain Ontology",
+    "description": "Ontology for tracking semiconductor components, manufacturing lots, quality inspections, supply chain nodes, and appview deployments across the handotai supply-chain platform.",
+    "displayName": "Handotai Semiconductor Supply Chain",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-handotai-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

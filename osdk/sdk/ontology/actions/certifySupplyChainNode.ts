@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifySupplyChainNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capacity: {
+      displayName: 'Capacity';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +53,11 @@ export namespace certifySupplyChainNode {
       nullable: false;
       type: 'string';
     };
-    isCertified: {
-      displayName: 'IsCertified';
+    lastSyncedAt: {
+      displayName: 'LastSyncedAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
     nodeName: {
       displayName: 'NodeName';
@@ -59,10 +71,22 @@ export namespace certifySupplyChainNode {
       nullable: false;
       type: 'string';
     };
-    region: {
-      displayName: 'Region';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    operationalStatus: {
+      displayName: 'OperationalStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,9 +104,13 @@ export namespace certifySupplyChainNode {
   };
 
   /**
-   * Mark a supply chain node as certified for compliance.
+   * Certifies a supply chain node as operational by validating capacity, operational status, and synchronization recency.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capacity: ActionParam.PrimitiveType<'integer'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +121,17 @@ export namespace certifySupplyChainNode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCertified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly nodeName: ActionParam.PrimitiveType<'string'>;
 
     readonly nodeType: ActionParam.PrimitiveType<'string'>;
 
-    readonly region: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly operationalStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace certifySupplyChainNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a supply chain node as certified for compliance.
+     * Certifies a supply chain node as operational by validating capacity, operational status, and synchronization recency.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifySupplyChainNode.Params,
@@ -124,28 +156,32 @@ export namespace certifySupplyChainNode {
 }
 
 /**
- * Mark a supply chain node as certified for compliance.
+ * Certifies a supply chain node as operational by validating capacity, operational status, and synchronization recency.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} capacity
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCertified]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
  * @param {ActionParam.PrimitiveType<"string">} nodeName
  * @param {ActionParam.PrimitiveType<"string">} nodeType
- * @param {ActionParam.PrimitiveType<"string">} region
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [operationalStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface certifySupplyChainNode extends ActionDefinition<certifySupplyChainNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifySupplyChainNode';
-    description: 'Mark a supply chain node as certified for compliance.';
+    description: 'Certifies a supply chain node as operational by validating capacity, operational status, and synchronization recency.';
     displayName: 'Certify Supply Chain Node';
     modifiedEntities: {
       SupplyChainNode: {

@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerManufacturingLot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    defectCount: {
+      displayName: 'DefectCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,29 +47,35 @@ export namespace registerManufacturingLot {
       nullable: false;
       type: 'string';
     };
-    fabFacility: {
-      displayName: 'FabFacility';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lotCode: {
-      displayName: 'LotCode';
+    lotNumber: {
+      displayName: 'LotNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    productionDate: {
+      displayName: 'ProductionDate';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,14 @@ export namespace registerManufacturingLot {
   };
 
   /**
-   * Register a new manufacturing lot with fab facility and yield rate information.
+   * Registers a new manufacturing lot with yield rate, defect count, and validation digest for supply chain traceability.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly defectCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,13 +113,15 @@ export namespace registerManufacturingLot {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fabFacility: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lotCode: ActionParam.PrimitiveType<'string'>;
+    readonly lotNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly productionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace registerManufacturingLot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new manufacturing lot with fab facility and yield rate information.
+     * Registers a new manufacturing lot with yield rate, defect count, and validation digest for supply chain traceability.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerManufacturingLot.Params,
@@ -132,21 +148,23 @@ export namespace registerManufacturingLot {
 }
 
 /**
- * Register a new manufacturing lot with fab facility and yield rate information.
+ * Registers a new manufacturing lot with yield rate, defect count, and validation digest for supply chain traceability.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} defectCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fabFacility
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} lotCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"string">} lotNumber
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [productionDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"double">} yieldRate
@@ -154,7 +172,7 @@ export namespace registerManufacturingLot {
 export interface registerManufacturingLot extends ActionDefinition<registerManufacturingLot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerManufacturingLot';
-    description: 'Register a new manufacturing lot with fab facility and yield rate information.';
+    description: 'Registers a new manufacturing lot with yield rate, defect count, and validation digest for supply chain traceability.';
     displayName: 'Register Manufacturing Lot';
     modifiedEntities: {
       ManufacturingLot: {

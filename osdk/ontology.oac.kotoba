@@ -2,115 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.handotaisemiconductorsupplychain.ontology
+(ontology cloud.itonami.semiconductorsupplychain.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-handotai")
-  (:iri-base "https://itonami.cloud/ns/handotai-semiconductor-supply-chain#")
+  (:iri-base "https://itonami.cloud/ns/semiconductor-supply-chain#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :handotai-semiconductor-supply-chain/HandotaiAppview
+  (class :semiconductor-supply-chain/SemiconductorComponent
     (:extends [:kotoba/Resource])
-    (:implements [:handotai-semiconductor-supply-chain/DomainGovernedArtifact])
-    (:primary-key :handotai-semiconductor-supply-chain/entityId)
-    (:required [:handotai-semiconductor-supply-chain/entityId :handotai-semiconductor-supply-chain/workerName :handotai-semiconductor-supply-chain/frontendFramework :handotai-semiconductor-supply-chain/isDeployed :handotai-semiconductor-supply-chain/lastDeployedAt])
-    (:invariant "Every HandotaiAppview must be linked to exactly one ActorManifest with a valid DID.")
-    (:meaning "Identity anchor for the handotai actor descriptor, binding DID to the appview deployment."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :semiconductor-supply-chain/entityId)
+    (:required [:semiconductor-supply-chain/entityId :semiconductor-supply-chain/partNumber :semiconductor-supply-chain/manufacturer :semiconductor-supply-chain/stockQuantity :semiconductor-supply-chain/unitPrice :semiconductor-supply-chain/lastUpdated])
+    (:invariant "validationDigest != null && validationDigest.length > 0")
+    (:meaning "Enforces that every ManufacturingLot must carry a non-empty validationDigest before admission to VALIDATE_AND_EXECUTE mode."))
 
-  (class :handotai-semiconductor-supply-chain/SemiconductorComponent
+  (class :semiconductor-supply-chain/ManufacturingLot
     (:extends [:kotoba/Resource])
-    (:implements [:handotai-semiconductor-supply-chain/DomainGovernedArtifact])
-    (:primary-key :handotai-semiconductor-supply-chain/entityId)
-    (:required [:handotai-semiconductor-supply-chain/entityId :handotai-semiconductor-supply-chain/componentName :handotai-semiconductor-supply-chain/componentCategory :handotai-semiconductor-supply-chain/unitPrice :handotai-semiconductor-supply-chain/stockQuantity :handotai-semiconductor-supply-chain/isObsolete])
-    (:invariant "A SemiconductorComponent linked via ManufacturingLot must have at least one QualityInspection with result 'pass' before distribution.")
-    (:meaning "Tracks the full provenance chain from fab facility through quality inspection to component delivery."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :semiconductor-supply-chain/entityId)
+    (:required [:semiconductor-supply-chain/entityId :semiconductor-supply-chain/lotNumber :semiconductor-supply-chain/yieldRate :semiconductor-supply-chain/defectCount :semiconductor-supply-chain/productionDate])
+    (:invariant "!(egressPermitted == false && supplyNode.operationalStatus == 'restricted')")
+    (:meaning "Guarantees that no SemiconductorComponent with egressPermitted=false may be linked to a SupplyChainNode with operationalStatus='restricted'."))
 
-  (class :handotai-semiconductor-supply-chain/ManufacturingLot
+  (class :semiconductor-supply-chain/QualityInspection
     (:extends [:kotoba/Resource])
-    (:implements [:handotai-semiconductor-supply-chain/DomainGovernedArtifact])
-    (:primary-key :handotai-semiconductor-supply-chain/entityId)
-    (:required [:handotai-semiconductor-supply-chain/entityId :handotai-semiconductor-supply-chain/lotCode :handotai-semiconductor-supply-chain/fabFacility :handotai-semiconductor-supply-chain/yieldRate :handotai-semiconductor-supply-chain/startedAt :handotai-semiconductor-supply-chain/completedAt])
-    (:invariant "A ManufacturingLot with yieldRate below 0.5 must be flagged for review before linking to any downstream SupplyChainNode.")
-    (:meaning "Enforces yield-rate thresholds and completion tracking for manufacturing lots."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :semiconductor-supply-chain/entityId)
+    (:required [:semiconductor-supply-chain/entityId :semiconductor-supply-chain/inspectionType :semiconductor-supply-chain/passRate :semiconductor-supply-chain/inspectorId :semiconductor-supply-chain/inspectionDate :semiconductor-supply-chain/isCertified])
+    (:invariant "isCertified == true -> passRate >= 0.95")
+    (:meaning "Requires that a QualityInspection with isCertified=true must have a passRate >= 0.95."))
 
-  (class :handotai-semiconductor-supply-chain/SupplyChainNode
+  (class :semiconductor-supply-chain/SupplyChainNode
     (:extends [:kotoba/Resource])
-    (:implements [:handotai-semiconductor-supply-chain/DomainGovernedArtifact])
-    (:primary-key :handotai-semiconductor-supply-chain/entityId)
-    (:required [:handotai-semiconductor-supply-chain/entityId :handotai-semiconductor-supply-chain/nodeName :handotai-semiconductor-supply-chain/nodeType :handotai-semiconductor-supply-chain/region :handotai-semiconductor-supply-chain/isCertified])
-    (:invariant "A HandotaiAppview with isDeployed=true must have a lastDeployedAt timestamp within the current calendar year.")
-    (:meaning "Manages the lifecycle state of the handotai appview worker deployment."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :semiconductor-supply-chain/entityId)
+    (:required [:semiconductor-supply-chain/entityId :semiconductor-supply-chain/nodeName :semiconductor-supply-chain/nodeType :semiconductor-supply-chain/capacity :semiconductor-supply-chain/operationalStatus :semiconductor-supply-chain/lastSyncedAt])
+    (:invariant "isLive == true -> actorManifest.isActive == true")
+    (:meaning "Ensures that a HandotaiAppview marked isLive=true must be linked to an ActorManifest with isActive=true."))
 
-  (class :handotai-semiconductor-supply-chain/QualityInspection
+  (class :semiconductor-supply-chain/HandotaiAppview
     (:extends [:kotoba/Resource])
-    (:implements [:handotai-semiconductor-supply-chain/DomainGovernedArtifact])
-    (:primary-key :handotai-semiconductor-supply-chain/entityId)
-    (:required [:handotai-semiconductor-supply-chain/entityId :handotai-semiconductor-supply-chain/inspectionCode :handotai-semiconductor-supply-chain/result :handotai-semiconductor-supply-chain/defectCount :handotai-semiconductor-supply-chain/inspectedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :semiconductor-supply-chain/entityId)
+    (:required [:semiconductor-supply-chain/entityId :semiconductor-supply-chain/deploymentId :semiconductor-supply-chain/frontendFramework :semiconductor-supply-chain/isLive :semiconductor-supply-chain/deployedAt])
+    (:invariant "operationalStatus == 'certified' -> capacity > 0")
+    (:meaning "Prevents a SupplyChainNode from being certified if its current capacity is zero or negative."))
+
+  (class :semiconductor-supply-chain/ActorManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :semiconductor-supply-chain/entityId)
+    (:required [:semiconductor-supply-chain/entityId :semiconductor-supply-chain/didIdentifier :semiconductor-supply-chain/westPath :semiconductor-supply-chain/manifestVersion :semiconductor-supply-chain/isActive :semiconductor-supply-chain/registeredAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A quality inspection record performed on a manufacturing lot or component batch."))
+    (:meaning "Identity and descriptor artifact for a handotai actor in the etzhayyim west tree."))
 
-  (class :handotai-semiconductor-supply-chain/ActorManifest
-    (:extends [:kotoba/Resource])
-    (:implements [:handotai-semiconductor-supply-chain/DomainGovernedArtifact])
-    (:primary-key :handotai-semiconductor-supply-chain/entityId)
-    (:required [:handotai-semiconductor-supply-chain/entityId :handotai-semiconductor-supply-chain/didIdentifier :handotai-semiconductor-supply-chain/manifestVersion :handotai-semiconductor-supply-chain/isActive :handotai-semiconductor-supply-chain/registeredAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The descriptor and identity face of the handotai actor, including DID and Kotoba app metadata."))
+  (relation :semiconductor-supply-chain/componentBelongsToLot
+    (:from :semiconductor-supply-chain/SemiconductorComponent)
+    (:to :semiconductor-supply-chain/ManufacturingLot)
+    (:foreign-key :semiconductor-supply-chain/entityId))
 
-  (relation :handotai-semiconductor-supply-chain/containsComponent
-    (:from :handotai-semiconductor-supply-chain/ManufacturingLot)
-    (:to :handotai-semiconductor-supply-chain/SemiconductorComponent)
-    (:foreign-key :handotai-semiconductor-supply-chain/entityId))
+  (relation :semiconductor-supply-chain/lotHasInspection
+    (:from :semiconductor-supply-chain/ManufacturingLot)
+    (:to :semiconductor-supply-chain/QualityInspection)
+    (:foreign-key :semiconductor-supply-chain/entityId))
 
-  (relation :handotai-semiconductor-supply-chain/producedByNode
-    (:from :handotai-semiconductor-supply-chain/ManufacturingLot)
-    (:to :handotai-semiconductor-supply-chain/SupplyChainNode)
-    (:foreign-key :handotai-semiconductor-supply-chain/entityId))
+  (relation :semiconductor-supply-chain/nodeSuppliesComponent
+    (:from :semiconductor-supply-chain/SupplyChainNode)
+    (:to :semiconductor-supply-chain/SemiconductorComponent)
+    (:foreign-key :semiconductor-supply-chain/entityId))
 
-  (relation :handotai-semiconductor-supply-chain/inspectedLot
-    (:from :handotai-semiconductor-supply-chain/QualityInspection)
-    (:to :handotai-semiconductor-supply-chain/ManufacturingLot)
-    (:foreign-key :handotai-semiconductor-supply-chain/entityId))
+  (relation :semiconductor-supply-chain/appviewDeploysActor
+    (:from :semiconductor-supply-chain/HandotaiAppview)
+    (:to :semiconductor-supply-chain/ActorManifest)
+    (:foreign-key :semiconductor-supply-chain/entityId))
 
-  (relation :handotai-semiconductor-supply-chain/servesAppview
-    (:from :handotai-semiconductor-supply-chain/SupplyChainNode)
-    (:to :handotai-semiconductor-supply-chain/HandotaiAppview)
-    (:foreign-key :handotai-semiconductor-supply-chain/entityId))
+  (relation :semiconductor-supply-chain/nodeHostsAppview
+    (:from :semiconductor-supply-chain/SupplyChainNode)
+    (:to :semiconductor-supply-chain/HandotaiAppview)
+    (:foreign-key :semiconductor-supply-chain/entityId))
 
-  (relation :handotai-semiconductor-supply-chain/describesActor
-    (:from :handotai-semiconductor-supply-chain/ActorManifest)
-    (:to :handotai-semiconductor-supply-chain/HandotaiAppview)
-    (:foreign-key :handotai-semiconductor-supply-chain/entityId))
+  (cross-relation :semiconductor-supply-chain/semiconductorSupplyChainToRepositoryAnchor
+    (:from :semiconductor-supply-chain/SemiconductorComponent)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :semiconductor-supply-chain/repositoryAnchorId))
 
-  (action :handotai-semiconductor-supply-chain/register-manufacturing-lot
-    (:target :handotai-semiconductor-supply-chain/ManufacturingLot)
+  (cross-relation :semiconductor-supply-chain/semiconductorSupplyChainToCanonicalParent
+    (:from :semiconductor-supply-chain/SemiconductorComponent)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :semiconductor-supply-chain/canonicalTargetId))
+
+  (action :semiconductor-supply-chain/register-manufacturing-lot
+    (:target :semiconductor-supply-chain/ManufacturingLot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new manufacturing lot with fab facility and yield rate information."))
+    (:meaning "Registers a new manufacturing lot with yield rate, defect count, and validation digest for supply chain traceability."))
 
-  (action :handotai-semiconductor-supply-chain/update-component-stock
-    (:target :handotai-semiconductor-supply-chain/SemiconductorComponent)
+  (action :semiconductor-supply-chain/record-quality-inspection
+    (:target :semiconductor-supply-chain/QualityInspection)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Adjust the stock quantity of a semiconductor component."))
+    (:meaning "Records a quality inspection event against a manufacturing lot, capturing pass rate, inspector identity, and certification status."))
 
-  (action :handotai-semiconductor-supply-chain/record-quality-inspection
-    (:target :handotai-semiconductor-supply-chain/QualityInspection)
+  (action :semiconductor-supply-chain/update-component-stock
+    (:target :semiconductor-supply-chain/SemiconductorComponent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Log a quality inspection result against a manufacturing lot."))
+    (:meaning "Updates the stock quantity and unit price of a semiconductor component, enforcing egress-permitted posture checks."))
 
-  (action :handotai-semiconductor-supply-chain/certify-supply-chain-node
-    (:target :handotai-semiconductor-supply-chain/SupplyChainNode)
+  (action :semiconductor-supply-chain/certify-supply-chain-node
+    (:target :semiconductor-supply-chain/SupplyChainNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a supply chain node as certified for compliance."))
+    (:meaning "Certifies a supply chain node as operational by validating capacity, operational status, and synchronization recency."))
 
-  (action :handotai-semiconductor-supply-chain/deploy-appview
-    (:target :handotai-semiconductor-supply-chain/HandotaiAppview)
+  (action :semiconductor-supply-chain/deploy-appview
+    (:target :semiconductor-supply-chain/HandotaiAppview)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger a deployment of the handotai appview worker."))
+    (:meaning "Deploys a new version of the handotai appview to Cloudflare Workers, recording deployment metadata and execution mode."))
+
+  (action :semiconductor-supply-chain/register-actor-manifest
+    (:target :semiconductor-supply-chain/ActorManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new actor manifest with DID identifier, west path, and manifest version for identity governance."))
 
 )
