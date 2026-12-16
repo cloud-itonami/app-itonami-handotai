@@ -11,16 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateComponentStock {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    componentCategory: {
-      displayName: 'ComponentCategory';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    componentName: {
-      displayName: 'ComponentName';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,22 +47,46 @@ export namespace updateComponentStock {
       nullable: false;
       type: 'string';
     };
-    isObsolete: {
-      displayName: 'IsObsolete';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
+    };
+    manufacturer: {
+      displayName: 'Manufacturer';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    partNumber: {
+      displayName: 'PartNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     stockQuantity: {
       displayName: 'StockQuantity';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     unitPrice: {
       displayName: 'UnitPrice';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
     updatedAt: {
@@ -86,12 +104,10 @@ export namespace updateComponentStock {
   };
 
   /**
-   * Adjust the stock quantity of a semiconductor component.
+   * Updates the stock quantity and unit price of a semiconductor component, enforcing egress-permitted posture checks.
    */
   export interface Params {
-    readonly componentCategory: ActionParam.PrimitiveType<'string'>;
-
-    readonly componentName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +119,19 @@ export namespace updateComponentStock {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isObsolete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly stockQuantity?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly manufacturer: ActionParam.PrimitiveType<'string'>;
 
-    readonly unitPrice: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly partNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stockQuantity: ActionParam.PrimitiveType<'integer'>;
+
+    readonly unitPrice?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace updateComponentStock {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Adjust the stock quantity of a semiconductor component.
+     * Updates the stock quantity and unit price of a semiconductor component, enforcing egress-permitted posture checks.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateComponentStock.Params,
@@ -132,29 +156,32 @@ export namespace updateComponentStock {
 }
 
 /**
- * Adjust the stock quantity of a semiconductor component.
+ * Updates the stock quantity and unit price of a semiconductor component, enforcing egress-permitted posture checks.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} componentCategory
- * @param {ActionParam.PrimitiveType<"string">} componentName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isObsolete]
- * @param {ActionParam.PrimitiveType<"integer">} [stockQuantity]
- * @param {ActionParam.PrimitiveType<"double">} unitPrice
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} manufacturer
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} partNumber
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} stockQuantity
+ * @param {ActionParam.PrimitiveType<"double">} [unitPrice]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateComponentStock extends ActionDefinition<updateComponentStock.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateComponentStock';
-    description: 'Adjust the stock quantity of a semiconductor component.';
+    description: 'Updates the stock quantity and unit price of a semiconductor component, enforcing egress-permitted posture checks.';
     displayName: 'Update Component Stock';
     modifiedEntities: {
       SemiconductorComponent: {

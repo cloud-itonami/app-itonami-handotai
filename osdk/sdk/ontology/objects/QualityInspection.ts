@@ -17,35 +17,39 @@ import type {
 
 export namespace QualityInspection {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectedAt'
-    | 'inspectionCode'
-    | 'result'
+    | 'inspectionDate'
+    | 'inspectionType'
+    | 'inspectorId'
+    | 'isCertified'
+    | 'ontologyVerificationState'
+    | 'passRate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly lotRecords: ManufacturingLot.ObjectSet;
+    readonly lotRecord: $SingleLinkAccessor<ManufacturingLot>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DefectCount'
+     *   display name: 'CreatedAt'
      */
-    readonly defectCount: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +77,45 @@ export namespace QualityInspection {
     /**
      *   property status: active
      *
-     *   display name: 'InspectedAt'
+     *   display name: 'InspectionDate'
      */
-    readonly inspectedAt: $PropType['timestamp'] | undefined;
+    readonly inspectionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionCode'
+     *   display name: 'InspectionType'
      */
-    readonly inspectionCode: $PropType['string'] | undefined;
+    readonly inspectionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Result'
+     *   display name: 'InspectorId'
      */
-    readonly result: $PropType['string'] | undefined;
+    readonly inspectorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsCertified'
+     */
+    readonly isCertified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PassRate'
+     */
+    readonly passRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface QualityInspection extends $ObjectTypeDefinition {
     strictProps: QualityInspection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QualityInspection';
-    description: 'A quality inspection record performed on a manufacturing lot or component batch.';
+    description: 'A quality inspection event performed on a manufacturing lot or component batch.';
     displayName: 'Quality Inspection';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface QualityInspection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      lotRecords: $ObjectMetadata.Link<ManufacturingLot, true>;
+      lotRecord: $ObjectMetadata.Link<ManufacturingLot, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +182,15 @@ export interface QualityInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DefectCount'
+       *   display name: 'CreatedAt'
        */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +218,45 @@ export interface QualityInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectedAt'
+       *   display name: 'InspectionDate'
        */
-      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      inspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionCode'
+       *   display name: 'InspectionType'
        */
-      inspectionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      inspectionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Result'
+       *   display name: 'InspectorId'
        */
-      result: $PropertyDef<'string', 'nullable', 'single'>;
+      inspectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsCertified'
+       */
+      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PassRate'
+       */
+      passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
